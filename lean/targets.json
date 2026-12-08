@@ -24,6 +24,30 @@
           "value": "该分句预测固定维数下非零幂等元计数随域阶增长的完整分布，检验对称群的置换固定点模型能否统一适用于各个特征。"
         }
       },
+      "review": {
+        "boundary_cases": "Positive n includes dimension one. Nonzero idempotents exclude the zero vector. The probability comparison includes k = 0 and all k outside the comparison support. Prime powers include q = 2^r and r = 1.",
+        "correspondence": {
+          "conclusion": "For each n, k and ε, some Q bounds the difference of the two count probabilities by ε for every prime power q at least Q.",
+          "correspondence": "The Lean clauses encode the two uniform event cardinality ratios and then compare them at every count. Transposing between row and column conventions preserves uniform sampling.",
+          "definitions": "Use the survey's natural basis and Remark 23's uniform sample on invertible structure matrices. In column convention, the equation is A x^[2] = x. The comparison event counts exactly k fixed letters of each permutation.",
+          "hypotheses": "Take positive n, natural k, positive real ε, prime p and positive r. Then q is p^r, and the matrix law uses all invertible n by n matrices over that field.",
+          "reviewer": "site-review-VCkHK1PohqZy4QkN2mGAbS0qoBHRtBOyAeiR0WL27KU",
+          "scope": "The original registration covers the finite-field distribution clause ending before the semicolon in Conjecture 2. The rational generic Galois group and standalone zero-count consequence retain separate status.",
+          "source_statement": "For every fixed positive n, the number of nonzero idempotents of a random perfect evolution algebra over F_q converges in law, as field order q grows, to the number of fixed letters of a uniform permutation on 2^n − 1 letters."
+        },
+        "dependencies": "The target uses only Mathlib for finite-field cardinality, matrices, permutations, cardinalities and real arithmetic. Replying to the target uses the separate pinned TrureTuring theorem.",
+        "domains": "The dimension and count are naturals, tolerance lies in ℝ, and the field domain is GaloisField p r for every prime p and positive exponent r. Matrix and permutation populations are both the full finite groups described in the source.",
+        "evidence": {
+          "audit_sha256": "4ad2953749961bc920808064acee4c5e80758b6d20836edfd7cb05722e36eaa3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "050e09184b00c7be2d042598b8b0f6eb53be05f9fb2f3ae596740f20c1b205a1"
+        },
+        "nonvacuity": "The identity belongs to each sample group. The sequence of fields with order 2^(Q+1) gives an eligible order beyond every threshold.",
+        "preparer": "site-publication-25fb5687ee608f241907648bcaac111ad7dd21f0",
+        "reviewer": "site-review-VCkHK1PohqZy4QkN2mGAbS0qoBHRtBOyAeiR0WL27KU",
+        "source_sha256": "d94bbde8026652f56f2fea58709dfd8680daeb79fd5ff8358536b67bbe897110",
+        "target_digest": "9d3e6c7c3c8e49b2fa7b1ad17036822e85a1993bca7243892c74cf3cb4962fec"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "25fb5687ee608f241907648bcaac111ad7dd21f0",
         "sha256": "d94bbde8026652f56f2fea58709dfd8680daeb79fd5ff8358536b67bbe897110"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9d3e6c7c3c8e49b2fa7b1ad17036822e85a1993bca7243892c74cf3cb4962fec"
     }
   }
