@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The identity matrix lies in the sample space in dimension one and over the smallest field, including characteristic two.",
+      "clause": "perfect-matrix-sampling",
+      "conclusion": "Matrix.GeneralLinearGroup with the uniform cardinality ratio represents exactly the perfect matrix sampling in Remark 23.",
+      "definitions": "In a natural basis, mixed products vanish and the columns of A are the coordinate vectors of the basis squares. These columns span the multiplication image.",
+      "dependencies": "The sampler uses Mathlib Matrix.GeneralLinearGroup, finite field instances, and the real-valued uniformMass cardinality ratio.",
+      "hypotheses": "The dimensions are finite and the structure matrix is invertible. Transposition switches the survey's row convention to the stated column convention by a bijection.",
+      "nonvacuity": "The identity gives a nonempty matrix population for every n and every eligible field, so the denominator is positive.",
+      "quantifiers": "For each fixed positive n and each eligible field, the sample ranges over every invertible n by n matrix with entries in that field.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel specify uniform invertible matrix sampling in Remark 23, printed page 19, and compute its mean count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero always solves the equation and is excluded by x ≠ 0. An empty event contributes mass zero, including k = 2 in characteristic two.",
+      "clause": "nonzero-idempotent-event",
+      "conclusion": "idempotentMass is the probability that the number of nonzero idempotents is exactly k, with the event inside the full uniform matrix sample.",
+      "definitions": "The natural basis multiplication makes the square of x equal to A applied to the vector of component squares. Nat.card counts distinct vectors in the subtype.",
+      "dependencies": "The subtype uses Mathlib Matrix.mulVec, field squaring and Nat.card. The factor A.val is the underlying matrix of the sampled unit.",
+      "hypotheses": "The only restrictions on a counted vector are nonzero and the idempotent equation. The equation uses the same sampled matrix and field as the source.",
+      "nonvacuity": "For an identity matrix in positive dimension, a coordinate unit vector is a nonzero solution, while the formula also allows matrices with no nonzero solution.",
+      "quantifiers": "For each sampled matrix A, count all vectors over the entire coordinate space and form the event that the count equals the given natural k.",
+      "scope_and_credit": "The count is the one specified in the finite-field distribution clause and Remark 23. Liu's Theorem 1.6(c) supplies the characteristic-two support fact used in the independent refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the sole permutation fixes one letter. Counts above the number of letters give the empty permutation event.",
+      "clause": "permutation-fixed-point-event",
+      "conclusion": "permutationMass gives the probability of exactly k fixed letters for a uniformly random permutation on 2^n − 1 letters.",
+      "definitions": "Fin (2 ^ n - 1) indexes the letters. The subtype tests σ i = i, and its finite cardinality counts fixed letters.",
+      "dependencies": "Equiv.Perm supplies the finite nonempty permutation type. Nat.card and uniformMass implement the event cardinality and its normalization.",
+      "hypotheses": "The only letter-count input is positive n, so natural subtraction yields the intended positive integer 2^n − 1. Sampling is uniform over the whole symmetric group.",
+      "nonvacuity": "The identity permutation is available in every sample space. For n = 3, a five-cycle fixes two of seven letters, so the event k = 2 has positive mass.",
+      "quantifiers": "For every n under the same fixed positive-dimension binder, the second sample ranges over all permutations of the prescribed letter set and uses the same k.",
+      "scope_and_credit": "The permutation benchmark is stated by Kaygorodov, Martín González and Viruel in Conjecture 2, page 27, in the clause before the semicolon.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The clause includes k = 0, r = 1, q = Q when Q is an eligible order, and the full family p = 2. For k beyond the finite comparison support the benchmark mass is zero.",
+      "clause": "all-prime-power-limit",
+      "conclusion": "The absolute difference of the point probabilities is strictly below ε for all eligible q ≥ Q. Convergence of integer laws is equivalent to convergence of all these masses because the comparison law has finite support.",
+      "definitions": "GaloisField p r has cardinality p^r for positive r. Every field of that order is isomorphic to this representative, and the isomorphism transports the two matrix-event cardinalities used in its probability ratio.",
+      "dependencies": "The equivalence uses the finite-field cardinality and uniqueness theorems and finite-set counting in Mathlib. The target requires neither a Chebotarev hypothesis nor an upstream theorem.",
+      "hypotheses": "The printed q tending to infinity ranges over finite field orders. Lean supplies p primality by Fact p.Prime and requires a positive exponent. The threshold may depend on n, k and ε.",
+      "nonvacuity": "For every proposed Q, taking p = 2 and r = Q + 1 gives a positive exponent and a field order greater than Q. The quantified domain therefore remains nonempty.",
+      "quantifiers": "For every n > 0, natural k and real ε > 0 there is one natural Q. Only then are p prime and r > 0 chosen, and the bound applies whenever the field cardinality is at least Q.",
+      "scope_and_credit": "The target records the all-prime-power distribution clause from page 27. TrureTuring's theorem refutes it at n = 3 and k = 2 using the characteristic-two obstruction credited to Liu.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "050e09184b00c7be2d042598b8b0f6eb53be05f9fb2f3ae596740f20c1b205a1",
+  "repository": "lean4human/L4H-20261208-005454-C96A-KMVConjecture2FiniteFieldIdempotentDistribution",
+  "reviewer_operation": "site-review-VCkHK1PohqZy4QkN2mGAbS0qoBHRtBOyAeiR0WL27KU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently compared printed page 27 of arXiv:2610.22248v1 through the fixed-point-law semicolon with page 19, Remark 23, and the natural-basis equation in Section 1.1. The four anchors cover the perfect matrix law, its idempotent count, the permutation benchmark, and every quantifier of the all-prime-power limit. The two adjacent statements have separate scope. The source claim is faithfully represented by the affirmative Lean proposition.",
+  "source_digest": "d94bbde8026652f56f2fea58709dfd8680daeb79fd5ff8358536b67bbe897110",
+  "target_id": "proposition"
+}
