@@ -9,5 +9,35 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-005454-C96A-KMVConjecture2FiniteFieldIdempotentDistribution",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Fix a positive dimension $n$. For each finite field $\\mathbb F_q$, sample the structure matrix $A$ of a perfect evolution algebra uniformly from $\\mathrm{GL}_n(\\mathbb F_q)$ in a fixed natural basis. Let $I_{n,q}$ count the nonzero vectors $x$ satisfying $A x^{[2]}=x$, where $x^{[2]}$ is the coordinatewise square. Let $F_n$ count the fixed letters of a uniformly random permutation of $2^n-1$ letters.\n\nIs it true that for every $n\\ge 1$, every integer $k\\ge 0$, and every real $\\varepsilon>0$, there exists $Q\\in\\mathbb N$ such that for every prime $p$ and positive integer $r$ with $q=p^r\\ge Q$,\n$$\n\\left|\\Pr(I_{n,q}=k)-\\Pr(F_n=k)\\right|<\\varepsilon?\n$$",
+          "title": "Kaygorodov–Martín González–Viruel Conjecture 2 on the finite-field distribution of nonzero idempotents",
+          "value": "The clause predicts the full nonzero idempotent-count law in fixed dimension as field order grows. It tests whether the symmetric-permutation prediction holds uniformly over field characteristics."
+        },
+        "zh": {
+          "statement": "固定正整数维数 $n$。对每个有限域 $\\mathbb F_q$，在固定的自然基下从 $\\mathrm{GL}_n(\\mathbb F_q)$ 中均匀抽取完美演化代数的结构矩阵 $A$。令 $I_{n,q}$ 为满足 $A x^{[2]}=x$ 的非零向量 $x$ 的个数，其中 $x^{[2]}$ 表示逐坐标平方。令 $F_n$ 为 $2^n-1$ 个字母的均匀随机排列的固定点数。\n\n对每个 $n\\ge 1$、每个整数 $k\\ge 0$ 和每个实数 $\\varepsilon>0$，是否存在 $Q\\in\\mathbb N$，使得对每个素数 $p$ 及每个满足 $q=p^r\\ge Q$ 的正整数 $r$，均有\n$$\n\\left|\\Pr(I_{n,q}=k)-\\Pr(F_n=k)\\right|<\\varepsilon \\ ?\n$$",
+          "title": "Kaygorodov、Martín González 与 Viruel 猜想 2 的有限域非零幂等元计数分布",
+          "value": "该分句预测固定维数下非零幂等元计数随域阶增长的完整分布，检验对称群的置换固定点模型能否统一适用于各个特征。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, Conjecture 2, printed p. 27, from “Consequently, by Chebotarev’s theorem” through “letters” before the semicolon. Uniform invertible-matrix sampling is specified in Remark 23, printed p. 19.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel, Remark 23, prove the mean count is one. Dylan Z. Liu, Theorem 1.6(c), proves the characteristic-two vector-space support restriction. TrureTuring formalizes the disproof of the all-prime-power distribution clause in FiniteFieldDistributionRefutation.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+        "revision": "25fb5687ee608f241907648bcaac111ad7dd21f0",
+        "sha256": "d94bbde8026652f56f2fea58709dfd8680daeb79fd5ff8358536b67bbe897110"
+      },
+      "state": "preparing",
+      "target_digest": "9d3e6c7c3c8e49b2fa7b1ad17036822e85a1993bca7243892c74cf3cb4962fec"
+    }
+  }
 }
